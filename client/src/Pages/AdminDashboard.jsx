@@ -102,27 +102,27 @@ const AdminDashboard = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0b0c15] text-white flex">
+        <div className="min-h-screen bg-[#0b0c15] text-white flex flex-col md:flex-row">
             {/* Sidebar */}
-            <div className="w-64 bg-[#15161c] border-r border-gray-800 p-6 flex flex-col fixed h-full z-10">
-                <h1 className="text-xl font-bold text-[#ff3366] mb-10 tracking-wider">Hii Vishakha and Manasvi</h1>
+            <div className="w-full md:w-64 bg-[#15161c] border-b md:border-b-0 md:border-r border-gray-800 p-4 md:p-6 flex flex-col md:fixed md:h-full z-10">
+                <h1 className="text-xl font-bold text-[#ff3366] mb-4 md:mb-10 tracking-wider">Hii Vishakha and Manasvi</h1>
 
-                <nav className="space-y-2">
+                <nav className="flex gap-2 overflow-x-auto md:block md:space-y-2">
                     <button
                         onClick={() => setActiveTab('dashboard')}
-                        className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'dashboard' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
+                        className={`md:w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'dashboard' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
                     >
                         Dashboard
                     </button>
                     <button
                         onClick={() => setActiveTab('movies')}
-                        className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'movies' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
+                        className={`md:w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'movies' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
                     >
                         Movies
                     </button>
                     <button
                         onClick={() => setActiveTab('users')}
-                        className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'users' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
+                        className={`md:w-full text-left px-4 py-3 rounded-lg font-medium transition-all ${activeTab === 'users' ? 'bg-[#ff3366]/10 text-[#ff3366]' : 'text-gray-400 hover:bg-white/5 hover:text-white'}`}
                     >
                         Users
                     </button>
@@ -130,7 +130,7 @@ const AdminDashboard = () => {
             </div>
 
             {/* Content with margin for fixed sidebar */}
-            <div className="flex-1 p-10 ml-64">
+            <div className="flex-1 min-w-0 p-4 md:p-10 md:ml-64">
 
                 {activeTab === 'dashboard' && (
                     <>

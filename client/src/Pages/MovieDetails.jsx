@@ -78,22 +78,22 @@ const MovieDetails = () => {
   return (
     <div className="min-h-screen bg-[#1a1a1a] text-white font-sans pb-20">
       {/* Hero Section with Backdrop */}
-      <div className="relative h-[100vh] w-full">
+      <div className="relative min-h-screen w-full flex items-end">
         {/* ... (Same Gradients & Image) ... */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent z-10"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/50 to-transparent z-10"></div>
         <img
           src={getImageUrl(movie.backdrop_path)}
           alt={movie.title}
-          className="w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover"
         />
 
-        <div className="absolute bottom-0 left-0 w-full z-20 p-8 md:p-16 flex flex-col md:flex-row gap-8 items-end">
+        <div className="relative w-full z-20 p-6 pt-28 md:p-16 md:pt-28 flex flex-col lg:flex-row gap-8 items-start lg:items-end">
 
           <img
             src={getImageUrl(movie.poster_path)}
             alt={movie.title}
-            className="w-48 md:w-64 rounded-xl shadow-2xl border-4 border-white/10 hidden md:block"
+            className="w-64 rounded-xl shadow-2xl border-4 border-white/10 hidden lg:block"
           />
 
           <div className="flex-1 space-y-4">

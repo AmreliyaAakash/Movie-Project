@@ -1,11 +1,19 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets.js";
-import { MenuIcon, SearchIcon, XIcon, TicketPlus } from "lucide-react";
+import { MenuIcon, SearchIcon, XIcon, TicketPlus, Home, Film, MapPin, Rocket, Heart } from "lucide-react";
 import { IoStar } from "react-icons/io5";
 import gsap from "gsap";
 import { useClerk, UserButton, useUser } from "@clerk/react";
 import { isReleased } from "../Lib/utils";
+
+const menuItems = [
+  ["Home", Home],
+  ["Movies", Film],
+  ["Theaters", MapPin],
+  ["Releases", Rocket],
+  ["Favorites", Heart],
+];
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,6 +24,7 @@ const Navbar = () => {
   const [allMovies, setAllMovies] = useState([]);
 
   const menuRef = useRef(null);
+  const backdropRef = useRef(null);
   const linksRef = useRef([]);
   const tl = useRef(null);
   const isAnimating = useRef(false);
@@ -96,8 +105,9 @@ const Navbar = () => {
     });
 
     tl.current
-      .fromTo(menuRef.current, { x: "100%", opacity: 0 }, { x: "0%", opacity: 1, duration: 0.5, ease: "power3.out" })
-      .fromTo(linksRef.current, { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: "back.out(1.7)" }, "-=0.3");
+      .fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.3 })
+      .fromTo(menuRef.current, { x: "100%" }, { x: "0%", duration: 0.4, ease: "power3.out" }, 0)
+      .fromTo(linksRef.current, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.05, ease: "power2.out" }, 0.15);
   }, [menuOpen]);
 
   /* CLOSE animation */
@@ -107,9 +117,21 @@ const Navbar = () => {
     isAnimating.current = true;
 
     tl.current
-      .to(linksRef.current, { x: 50, opacity: 0, duration: 0.3, stagger: 0.05, ease: "power2.in" })
-      .to(menuRef.current, { x: "100%", opacity: 0, duration: 0.4, ease: "power3.in", onComplete: () => { setMenuOpen(false); isAnimating.current = false; } }, "-=0.2");
+      .to(menuRef.current, { x: "100%", duration: 0.3, ease: "power3.in" })
+      .to(backdropRef.current, { opacity: 0, duration: 0.3, onComplete: () => { setMenuOpen(false); isAnimating.current = false; } }, "<");
   };
+
+  /* While the drawer is open: Escape closes it and the page behind does not scroll */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && closeMenu();
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   /* Search Handlers */
   const handleSearchChange = (e) => {
@@ -285,6 +307,7 @@ const Navbar = () => {
 
           <button
             onClick={() => !isAnimating.current && setMenuOpen(true)}
+            aria-label="Open menu"
             className="lg:hidden p-2 text-white/80 hover:text-white transition hover:rotate-90 duration-300"
           >
             <MenuIcon size={28} />
@@ -293,25 +316,29 @@ const Navbar = () => {
       </div>
 
       {menuOpen && (
-        <div
-          ref={menuRef}
-          className="
-            fixed inset-0 z-[60]
-            flex flex-col items-center justify-center gap-8
-            bg-[#0b0c15]/95 backdrop-blur-2xl
-            text-white
-          "
-        >
-          <button
-            onClick={closeMenu}
-            className="absolute top-8 right-8 p-3 text-gray-400 hover:text-white transition bg-white/5 hover:bg-white/10 rounded-full hover:rotate-90 duration-300"
-          >
-            <XIcon size={28} />
-          </button>
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <div ref={backdropRef} onClick={closeMenu} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
 
-          <div className="flex flex-col items-center gap-5 sm:gap-8 w-full px-10">
-            {["Home", "Movies", "Theaters", "Releases", "Favorites"].map(
-              (item, i) => (
+          <aside
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="absolute right-0 top-0 flex h-full w-72 max-w-[80vw] flex-col overflow-y-auto border-l border-white/10 bg-surface text-white shadow-2xl shadow-black/60"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <img src={assets.logo} alt="Angel CineWorld" className="w-24" />
+              <button
+                onClick={closeMenu}
+                aria-label="Close menu"
+                className="rounded-full bg-white/5 p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <XIcon size={20} />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-1 p-3">
+              {menuItems.map(([item, Icon], i) => (
                 <NavLink
                   key={item}
                   ref={(el) => (linksRef.current[i] = el)}
@@ -319,15 +346,16 @@ const Navbar = () => {
                   end={item === "Home"}
                   onClick={closeMenu}
                   className={({ isActive }) => `
-                    text-4xl font-extrabold tracking-tight transition-all duration-500
-                    ${isActive ? "text-transparent bg-clip-text bg-gradient-to-r from-[#F84565] to-white scale-110" : "text-gray-600 hover:text-white"}
+                    flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium transition-colors
+                    ${isActive ? "bg-primary/15 text-primary" : "text-slate-300 hover:bg-white/5 hover:text-white"}
                   `}
                 >
+                  <Icon size={20} />
                   {item}
                 </NavLink>
-              )
-            )}
-          </div>
+              ))}
+            </nav>
+          </aside>
         </div>
       )}
     </>

@@ -213,7 +213,7 @@ const MoviesTab = () => {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap justify-between items-center gap-3">
                 <h2 className="text-2xl font-bold">Manage Movies</h2>
                 <button
                     onClick={() => setShowForm(true)}
@@ -281,7 +281,7 @@ const MoviesTab = () => {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <label className="text-gray-400 text-xs mb-1 block">Normal Price (₹)</label>
                                     <input name="price_normal" type="number" placeholder="100" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
@@ -296,13 +296,13 @@ const MoviesTab = () => {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <input name="release_date" type="datetime-local" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
                                 <input name="runtime" type="number" placeholder="Runtime (mins)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
                                 <input name="vote_average" type="number" step="0.1" placeholder="Rating (0-10)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <input name="budget" type="number" placeholder="Budget (₹)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
                                 <input name="revenue" type="number" placeholder="Revenue (₹)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
                             </div>
@@ -310,7 +310,7 @@ const MoviesTab = () => {
                             {/* CAST MANAGEMENT */}
                             <div className="bg-[#0b0c15] p-4 rounded border border-gray-700">
                                 <h4 className="text-sm font-bold text-gray-300 mb-3">Cast Details</h4>
-                                <div className="flex gap-3 items-end mb-4">
+                                <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-4">
                                     <div className="flex-1">
                                         <input
                                             placeholder="Cast Name"
@@ -369,7 +369,7 @@ const MoviesTab = () => {
                                 <div className="relative h-48">
                                     <img src={getImageUrl(movie.backdrop_path || movie.poster_path)} alt={movie.title} className="w-full h-full object-cover" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[#15161c] to-transparent"></div>
-                                    <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="absolute top-2 right-2 flex gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                                         <button
                                             onClick={() => handleDelete(movie._id)}
                                             className="bg-red-600 p-2 rounded-full text-white hover:bg-red-700 shadow-lg"
