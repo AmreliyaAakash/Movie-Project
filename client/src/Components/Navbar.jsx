@@ -212,11 +212,10 @@ const Navbar = () => {
         <div
           ref={desktopMenuRef}
           className="
-            opacity-0 hidden lg:flex items-center gap-1 xl:gap-2
-            p-1.5 rounded-full
-            bg-white/5 in-[.on-dark]:bg-black/45 border border-white/15
-            backdrop-blur-md shadow-lg shadow-black/20
-            hover:border-white/10 transition-colors duration-300
+            opacity-0 hidden lg:flex items-center gap-1
+            px-2 py-1.5 rounded-full
+            bg-black/45 border border-white/10
+            backdrop-blur-md shadow-lg shadow-black/30
           "
         >
           {["Home", "Movies", "Theaters", "Releases", "Favorites"].map((item) => (
@@ -225,8 +224,8 @@ const Navbar = () => {
               to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
               end={item === "Home"}
               className={({ isActive }) => `
-                px-3 xl:px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-500 relative overflow-hidden group
-                ${isActive ? "text-white bg-white/10 shadow-inner" : "text-gray-400 hover:text-white hover:bg-white/5"}
+                px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-500 relative overflow-hidden group
+                ${isActive ? "text-white bg-white/15" : "text-slate-300 hover:text-white hover:bg-white/10"}
               `}
             >
               <span className="relative z-10">{item}</span>
@@ -235,7 +234,7 @@ const Navbar = () => {
         </div>
 
         {/* ACTIONS */}
-        <div ref={actionsRef} className="opacity-0 flex items-center gap-2 sm:gap-6">
+        <div ref={actionsRef} className="opacity-0 flex items-center gap-2 sm:gap-3">
           {showSearch ? (
             <div
               ref={searchContainerRef}

@@ -206,7 +206,7 @@ const MovieForm = ({ movie, onClose, onSaved }) => {
                     <div className="mt-3 flex flex-wrap gap-2">
                         {casts.map((cast, index) => (
                             <span key={index} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1 pl-1 pr-2 text-xs">
-                                <img src={getImageUrl(cast.profile_path)} alt="" className="h-7 w-7 rounded-full object-cover" />
+                                {cast.profile_path && <img src={getImageUrl(cast.profile_path)} alt="" className="h-7 w-7 rounded-full object-cover" />}
                                 {cast.name}
                                 <button type="button" aria-label={`Remove ${cast.name}`} onClick={() => setCasts(casts.filter((_, i) => i !== index))} className="text-slate-400 hover:text-red-400">
                                     <X size={14} />
