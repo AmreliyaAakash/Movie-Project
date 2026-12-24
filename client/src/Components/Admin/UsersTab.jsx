@@ -40,16 +40,16 @@ const UsersTab = () => {
     if (loading) {
         return (
             <div className="flex justify-center items-center h-64">
-                <div className="w-12 h-12 border-4 border-[#ff3366] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
     }
 
     return (
-        <div className="bg-[#1a1c29] p-6 rounded-2xl shadow-xl border border-gray-800 animate-fade-in-up">
+        <div className="bg-surface p-4 sm:p-6 rounded-2xl border border-white/10">
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-                <User className="text-[#ff3366]" /> Users
-                <span className="text-sm font-normal text-gray-400 bg-gray-800 px-3 py-1 rounded-full">
+                <User className="text-primary" /> Users
+                <span className="text-sm font-normal text-gray-400 bg-white/5 px-3 py-1 rounded-full">
                     {users.length} Total
                 </span>
             </h2>
@@ -57,7 +57,7 @@ const UsersTab = () => {
             <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                     <thead>
-                        <tr className="border-b border-gray-800 text-gray-400 text-sm uppercase tracking-wider">
+                        <tr className="border-b border-white/10 text-gray-400 text-sm uppercase tracking-wider">
                             <th className="p-4">User</th>
                             <th className="p-4">Email</th>
                             <th className="p-4">Last Active</th>
@@ -67,7 +67,7 @@ const UsersTab = () => {
                     </thead>
                     <tbody className="text-gray-300">
                         {users.map((user) => (
-                            <tr key={user.id} className="border-b border-gray-800 hover:bg-white/5 transition">
+                            <tr key={user.id} className="border-b border-white/10 hover:bg-white/5 transition">
                                 <td className="p-4 flex items-center gap-3">
                                     <img
                                         src={user.imageUrl}

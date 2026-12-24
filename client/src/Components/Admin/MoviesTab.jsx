@@ -1,55 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { Trash2, Plus, X, Star, Calendar, Clock } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Trash2, Pencil, Star, Calendar, Clock, Search, LayoutGrid, List, Film, PlayCircle } from 'lucide-react';
 import { toast } from 'react-hot-toast';
-import { getImageUrl } from '../../Lib/utils';
+import { getImageUrl, isReleased } from '../../Lib/utils';
+import timeFormat from '../../Lib/TimeFormate';
+import MovieForm from './MovieForm';
 
-const MoviesTab = () => {
+const SORTS = {
+    newest: ['Newest', (a, b) => new Date(b.release_date) - new Date(a.release_date)],
+    rating: ['Highest Rated', (a, b) => (b.vote_average || 0) - (a.vote_average || 0)],
+    title: ['Title A–Z', (a, b) => a.title.localeCompare(b.title)],
+    runtime: ['Runtime', (a, b) => b.runtime - a.runtime],
+};
+
+const statusOf = (movie) => isReleased(movie.release_date) ? 'Now Showing' : 'Upcoming';
+const badge = {
+    'Now Showing': 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300',
+    'Upcoming': 'border-sky-400/30 bg-sky-500/15 text-sky-300',
+};
+const genreNames = (movie) => movie.genres?.map(g => g.name).join(' | ') || '—';
+const rating = (movie) => Number(movie.vote_average || 0).toFixed(1);
+const releaseDate = (movie) => new Date(movie.release_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+/* editing: null (closed), {} (add) or a movie (edit) */
+const MoviesTab = ({ editing, setEditing }) => {
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [showForm, setShowForm] = useState(false);
-    const [selectedGenres, setSelectedGenres] = useState([]);
+    const [query, setQuery] = useState('');
+    const [sortBy, setSortBy] = useState('newest');
+    const [status, setStatus] = useState('All');
+    const [view, setView] = useState('grid');
+    const [deleting, setDeleting] = useState(null);
+    const deleteRef = useRef(null);
 
-    // TMDB Standard IDs for consistency
-    const GENRE_OPTIONS = [
-        { id: 28, name: "Action" },
-        { id: 12, name: "Adventure" },
-        { id: 878, name: "Science Fiction" },
-        { id: 14, name: "Fantasy" },
-        { id: 27, name: "Horror" },
-        { id: 9648, name: "Mystery" },
-        { id: 10751, name: "Family" },
-        { id: 35, "name": "Comedy" },
-        { id: 80, name: "Crime" },
-        { id: 53, name: "Thriller" }
-    ];
-
-    // Form State
-    const [formData, setFormData] = useState({
-        id: "",
-        title: "",
-        overview: "",
-        poster_path: "",
-        backdrop_path: "",
-        release_date: "",
-        runtime: "",
-        original_language: "en",
-        vote_average: 0,
-        budget: "",
-        revenue: ""
-    });
-
-    // Cast State
-    const [castList, setCastList] = useState([]);
-    const [newCast, setNewCast] = useState({ name: "", profile_path: "" });
-
-    // Fetch Movies
     const fetchMovies = async () => {
         try {
             const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/movies`);
             const data = await res.json();
-            if (res.ok) {
-                setMovies(data);
-            }
+            if (res.ok) setMovies(data);
         } catch (error) {
             console.error("Error fetching movies:", error);
             toast.error("Failed to load movies");
@@ -62,344 +49,178 @@ const MoviesTab = () => {
         fetchMovies();
     }, []);
 
-    // Handle Input Change
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+    const askDelete = (movie) => {
+        setDeleting(movie);
+        deleteRef.current.showModal();
     };
 
-    // Handle Genre Selection
-    const toggleGenre = (genre) => {
-        if (selectedGenres.some(g => g.id === genre.id)) {
-            setSelectedGenres(selectedGenres.filter(g => g.id !== genre.id));
-        } else {
-            setSelectedGenres([...selectedGenres, genre]);
-        }
-    };
-
-    // Handle File Upload
-    const handleFileUpload = async (e, field) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const uploadData = new FormData();
-        uploadData.append('image', file);
-
+    const confirmDelete = async () => {
+        deleteRef.current.close();
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/upload`, {
-                method: 'POST',
-                body: uploadData
-            });
-            const data = await res.json();
-
-            if (res.ok) {
-                // Prepend Server URL so frontend (port 5173) can access server (port 5000) image
-                setFormData(prev => ({ ...prev, [field]: data.imageUrl }));
-                toast.success(`${field === 'poster_path' ? 'Poster' : 'Backdrop'} uploaded!`);
-            } else {
-                toast.error("Upload failed");
-            }
-        } catch (error) {
-            console.error(error);
-            toast.error("Error uploading image");
-        }
-    };
-
-    // Handle Cast Image Upload
-    const handleCastUpload = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const uploadData = new FormData();
-        uploadData.append('image', file);
-
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/upload`, {
-                method: 'POST',
-                body: uploadData
-            });
-            const data = await res.json();
-            if (res.ok) {
-                setNewCast({ ...newCast, profile_path: data.imageUrl });
-                toast.success("Cast image uploaded!");
-            }
-        } catch (error) {
-            console.error(error);
-            toast.error("Upload failed");
-        }
-    };
-
-    const addCastMember = () => {
-        if (!newCast.name || !newCast.profile_path) {
-            return toast.error("Name and Image are required for cast");
-        }
-        setCastList([...castList, newCast]);
-        setNewCast({ name: "", profile_path: "" });
-    };
-
-    const removeCastMember = (index) => {
-        setCastList(castList.filter((_, i) => i !== index));
-    };
-
-    // Handle Submit
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            // Basic validation
-            if (!formData.title || !formData.id) {
-                return toast.error("Title and ID are required");
-            }
-
-            // Construct payload with nested prices
-            const payload = {
-                ...formData,
-                genres: selectedGenres,
-                prices: {
-                    normal: Number(formData.price_normal) || 100,
-                    executive: Number(formData.price_executive) || 200,
-                    premium: Number(formData.price_premium) || 300
-                },
-                casts: castList,
-                budget: Number(formData.budget) || 0,
-                revenue: Number(formData.revenue) || 0
-            };
-
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/movies`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            if (res.ok) {
-                toast.success("Movie Added Successfully!");
-                setShowForm(false);
-                fetchMovies(); // Refresh list
-                setFormData({
-                    id: "", title: "", overview: "", poster_path: "", backdrop_path: "",
-                    release_date: "", runtime: "", original_language: "en", vote_average: 0,
-                    budget: "", revenue: ""
-                });
-                setSelectedGenres([]);
-                setCastList([]);
-            } else {
-                const errorData = await res.json();
-                toast.error(errorData.details || "Failed to add movie");
-            }
-        } catch (error) {
-            console.error(error);
-            toast.error("Error adding movie");
-        }
-    };
-
-    // Handle Delete
-    const handleDelete = async (id) => {
-        if (!window.confirm("Are you sure you want to delete this movie? This will remove it from the database.")) return;
-
-        try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/movies/${id}`, {
-                method: 'DELETE'
-            });
-
-            if (res.ok) {
-                toast.success("Movie deleted from Database");
-                fetchMovies();
-            } else {
-                toast.error("Failed to delete");
-            }
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/movies/${deleting._id}`, { method: 'DELETE' });
+            if (!res.ok) return toast.error("Failed to delete");
+            toast.success("Movie deleted from Database");
+            fetchMovies();
         } catch (error) {
             console.error(error);
             toast.error("Error deleting movie");
         }
     };
 
+    const q = query.trim().toLowerCase();
+    const shown = movies
+        .filter(m => status === 'All' || statusOf(m) === status)
+        .filter(m => !q || m.title.toLowerCase().includes(q) || genreNames(m).toLowerCase().includes(q))
+        .sort(SORTS[sortBy][1]);
+
+    const nowShowing = movies.filter(m => statusOf(m) === 'Now Showing').length;
+    const average = movies.length ? movies.reduce((sum, m) => sum + Number(m.vote_average || 0), 0) / movies.length : 0;
+    const kpis = [
+        ['Total Movies', movies.length, Film, 'bg-white/5 text-slate-300'],
+        ['Now Showing', nowShowing, PlayCircle, 'bg-emerald-500/10 text-emerald-400'],
+        ['Upcoming', movies.length - nowShowing, Calendar, 'bg-sky-500/10 text-sky-400'],
+        ['Avg. Rating', average.toFixed(1), Star, 'bg-primary/15 text-primary'],
+    ];
+
     return (
         <div className="space-y-6">
-            <div className="flex flex-wrap justify-between items-center gap-3">
-                <h2 className="text-2xl font-bold">Manage Movies</h2>
-                <button
-                    onClick={() => setShowForm(true)}
-                    className="bg-[#ff3366] hover:bg-[#ff1f4b] text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium transition-colors"
-                >
-                    <Plus size={18} /> Add Movie
-                </button>
-            </div>
-
-            {/* ADD MOVIE FORM MODAL */}
-            {showForm && (
-                <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-                    <div className="bg-[#15161c] p-6 rounded-2xl w-full max-w-2xl border border-gray-800 max-h-[90vh] overflow-y-auto">
-                        <div className="flex justify-between items-center mb-6">
-                            <h3 className="text-xl font-bold">Add New Movie</h3>
-                            <button onClick={() => setShowForm(false)} className="text-gray-400 hover:text-white">
-                                <X size={24} />
-                            </button>
+            <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Catalog metrics">
+                {kpis.map(([label, value, Icon, tint]) => (
+                    <div key={label} className="rounded-2xl border border-white/10 bg-surface p-4 sm:p-5">
+                        <div className="flex items-center justify-between gap-2">
+                            <p className="text-xs font-medium uppercase tracking-wider text-slate-400">{label}</p>
+                            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tint}`}><Icon size={16} /></span>
                         </div>
+                        <p className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">{value}</p>
+                    </div>
+                ))}
+            </section>
 
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <input name="title" placeholder="Movie Title" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} required />
-                                <input name="id" type="number" placeholder="Unique ID (e.g. 101)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} required />
-                            </div>
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-surface p-4">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div className="relative flex-1 md:max-w-sm">
+                        <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                            type="search"
+                            aria-label="Search movies"
+                            placeholder="Search by title or genre..."
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            className="w-full rounded-xl border border-white/10 bg-page py-2.5 pl-10 pr-4 text-sm outline-none focus:border-primary/60"
+                        />
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <select aria-label="Sort by" value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="rounded-xl border border-white/10 bg-page px-3 py-2.5 text-xs font-semibold outline-none">
+                            {Object.entries(SORTS).map(([key, [label]]) => <option key={key} value={key}>{label}</option>)}
+                        </select>
+                        <div className="inline-flex rounded-xl border border-white/10 bg-page p-1" role="group" aria-label="View mode">
+                            {[['grid', 'Grid', LayoutGrid], ['table', 'Table', List]].map(([mode, label, Icon]) => (
+                                <button key={mode} aria-pressed={view === mode} onClick={() => setView(mode)} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${view === mode ? 'bg-primary text-white' : 'text-slate-400 hover:text-white'}`}>
+                                    <Icon size={14} />{label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+                <div className="flex flex-wrap gap-2 border-t border-white/5 pt-3">
+                    {['All', 'Now Showing', 'Upcoming'].map(option => (
+                        <button key={option} aria-pressed={status === option} onClick={() => setStatus(option)} className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${status === option ? 'border-primary bg-primary text-white' : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25'}`}>
+                            {option}
+                        </button>
+                    ))}
+                </div>
+            </section>
 
-                            <textarea name="overview" placeholder="Storyline / Overview" rows="3" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} required></textarea>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label className="text-sm text-gray-400 mb-1 block">Poster Image</label>
-                                    <input type="file" accept="image/*" className="bg-[#0b0c15] p-2 rounded border border-gray-700 text-white w-full text-sm" onChange={(e) => handleFileUpload(e, 'poster_path')} />
-                                    {formData.poster_path && <span className="text-xs text-green-500">Image Uploaded</span>}
-                                </div>
-                                <div>
-                                    <label className="text-sm text-gray-400 mb-1 block">Backdrop Image</label>
-                                    <input type="file" accept="image/*" className="bg-[#0b0c15] p-2 rounded border border-gray-700 text-white w-full text-sm" onChange={(e) => handleFileUpload(e, 'backdrop_path')} />
-                                    {formData.backdrop_path && <span className="text-xs text-green-500">Image Uploaded</span>}
-                                </div>
-                            </div>
-
-
-
-                            {/* GENRES */}
-                            <div>
-                                <label className="text-sm text-gray-400 mb-2 block">Genres</label>
-                                <div className="flex flex-wrap gap-2">
-                                    {GENRE_OPTIONS.map(genre => {
-                                        const isSelected = selectedGenres.some(g => g.id === genre.id);
-                                        return (
-                                            <button
-                                                key={genre.id}
-                                                type="button"
-                                                onClick={() => toggleGenre(genre)}
-                                                className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors
-                                                ${isSelected
-                                                        ? "bg-[#ff3366] border-[#ff3366] text-white"
-                                                        : "bg-transparent border-gray-600 text-gray-400 hover:border-gray-400 hover:text-white"
-                                                    }`}
-                                            >
-                                                {genre.name}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label className="text-gray-400 text-xs mb-1 block">Normal Price (₹)</label>
-                                    <input name="price_normal" type="number" placeholder="100" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                </div>
-                                <div>
-                                    <label className="text-gray-400 text-xs mb-1 block">Executive Price (₹)</label>
-                                    <input name="price_executive" type="number" placeholder="200" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                </div>
-                                <div>
-                                    <label className="text-gray-400 text-xs mb-1 block">Premium Price (₹)</label>
-                                    <input name="price_premium" type="number" placeholder="300" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <input name="release_date" type="datetime-local" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                <input name="runtime" type="number" placeholder="Runtime (mins)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                <input name="vote_average" type="number" step="0.1" placeholder="Rating (0-10)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <input name="budget" type="number" placeholder="Budget (₹)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                                <input name="revenue" type="number" placeholder="Revenue (₹)" className="bg-[#0b0c15] p-3 rounded border border-gray-700 text-white w-full" onChange={handleChange} />
-                            </div>
-
-                            {/* CAST MANAGEMENT */}
-                            <div className="bg-[#0b0c15] p-4 rounded border border-gray-700">
-                                <h4 className="text-sm font-bold text-gray-300 mb-3">Cast Details</h4>
-                                <div className="flex flex-col sm:flex-row gap-3 sm:items-end mb-4">
-                                    <div className="flex-1">
-                                        <input
-                                            placeholder="Cast Name"
-                                            value={newCast.name}
-                                            onChange={(e) => setNewCast({ ...newCast, name: e.target.value })}
-                                            className="bg-[#15161c] p-2 rounded border border-gray-600 text-white w-full text-sm"
-                                        />
-                                    </div>
-                                    <div className="flex-1">
-                                        <input
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={handleCastUpload}
-                                            className="bg-[#15161c] p-2 rounded border border-gray-600 text-white w-full text-sm"
-                                        />
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onClick={addCastMember}
-                                        className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
-                                    >
-                                        Add
+            {loading ? (
+                <div className="py-20 text-center text-slate-400">Loading movies...</div>
+            ) : shown.length === 0 ? (
+                <div className="flex flex-col items-center rounded-2xl border border-dashed border-white/15 bg-surface/60 py-16 text-center">
+                    <p className="font-bold">No movies match your filters</p>
+                    <button onClick={() => { setQuery(''); setStatus('All'); }} className="mt-4 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold hover:bg-white/10">Reset Filters</button>
+                </div>
+            ) : view === 'grid' ? (
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    {shown.map(movie => (
+                        <article key={movie._id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:shadow-black/40">
+                            <div className="on-dark relative aspect-video w-full overflow-hidden">
+                                <img src={getImageUrl(movie.backdrop_path || movie.poster_path)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-black/25 to-black/35"></div>
+                                <span className={`absolute left-3 top-3 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md ${badge[statusOf(movie)]}`}>{statusOf(movie)}</span>
+                                <div className="absolute right-3 top-3 flex gap-1.5">
+                                    <button onClick={() => setEditing(movie)} aria-label={`Edit ${movie.title}`} title="Edit movie" className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-black/60 text-slate-200 backdrop-blur-md transition hover:bg-white/20">
+                                        <Pencil size={14} />
+                                    </button>
+                                    <button onClick={() => askDelete(movie)} aria-label={`Delete ${movie.title}`} title="Delete movie" className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-400/25 bg-black/60 text-red-400 backdrop-blur-md transition hover:bg-red-500 hover:text-white">
+                                        <Trash2 size={14} />
                                     </button>
                                 </div>
-
-                                {/* Cast List Preview */}
-                                <div className="flex flex-wrap gap-3">
-                                    {castList.map((cast, index) => (
-                                        <div key={index} className="flex items-center gap-2 bg-[#15161c] p-2 rounded border border-gray-600">
-                                            <img src={getImageUrl(cast.profile_path)} alt={cast.name} className="w-8 h-8 rounded-full object-cover" />
-                                            <span className="text-xs text-white">{cast.name}</span>
-                                            <button type="button" onClick={() => removeCastMember(index)} className="text-red-500 hover:text-white">
-                                                <X size={14} />
-                                            </button>
-                                        </div>
-                                    ))}
+                            </div>
+                            <div className="flex flex-1 flex-col p-4">
+                                <div className="flex items-start justify-between gap-2">
+                                    <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-primary">{movie.title}</h3>
+                                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/5 px-2 py-0.5 text-xs font-bold"><Star size={12} className="fill-primary text-primary" />{rating(movie)}</span>
+                                </div>
+                                <p className="mt-1 mb-3 text-xs text-slate-400">{genreNames(movie)}</p>
+                                <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-3 text-xs text-slate-300">
+                                    <span className="inline-flex items-center gap-1.5"><Calendar size={14} className="text-slate-500" />{releaseDate(movie)}</span>
+                                    <span className="inline-flex items-center gap-1.5"><Clock size={14} className="text-slate-500" />{timeFormat(movie.runtime)}</span>
                                 </div>
                             </div>
-
-                            <button type="submit" className="w-full bg-[#ff3366] hover:bg-[#ff1f4b] text-white py-3 rounded-lg font-bold mt-4">
-                                Save Movie
-                            </button>
-                        </form>
-                    </div>
+                        </article>
+                    ))}
+                </div>
+            ) : (
+                <div className="overflow-x-auto rounded-2xl border border-white/10 bg-surface">
+                    <table className="w-full min-w-[720px] text-left text-sm">
+                        <thead className="border-b border-white/10 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            <tr>{['Movie', 'Genre', 'Release Date', 'Runtime', 'Rating', 'Status', 'Actions'].map(h => <th key={h} className="px-4 py-3.5">{h}</th>)}</tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5 text-xs text-slate-300">
+                            {shown.map(movie => (
+                                <tr key={movie._id} className="hover:bg-white/[0.03]">
+                                    <td className="px-4 py-3">
+                                        <div className="flex items-center gap-3">
+                                            <img src={getImageUrl(movie.backdrop_path || movie.poster_path)} alt="" className="h-10 w-16 shrink-0 rounded-lg object-cover" />
+                                            <span className="text-sm font-bold text-white">{movie.title}</span>
+                                        </div>
+                                    </td>
+                                    <td className="px-4 py-3">{genreNames(movie)}</td>
+                                    <td className="px-4 py-3">{releaseDate(movie)}</td>
+                                    <td className="px-4 py-3">{timeFormat(movie.runtime)}</td>
+                                    <td className="px-4 py-3 font-bold">{rating(movie)}</td>
+                                    <td className="px-4 py-3"><span className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge[statusOf(movie)]}`}>{statusOf(movie)}</span></td>
+                                    <td className="px-4 py-3">
+                                        <div className="flex gap-1.5">
+                                            <button onClick={() => setEditing(movie)} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 font-semibold hover:bg-white/15">Edit</button>
+                                            <button onClick={() => askDelete(movie)} className="rounded-lg border border-red-400/20 bg-red-500/10 px-2.5 py-1.5 font-semibold text-red-400 hover:bg-red-500 hover:text-white">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
 
-            {/* MOVIES LIST */}
-            {
-                loading ? (
-                    <div className="text-center text-gray-400 py-20">Loading movies...</div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {movies.map(movie => (
-                            <div key={movie._id} className="bg-[#15161c] rounded-xl overflow-hidden border border-gray-800 hover:border-gray-700 transition group relative">
-                                <div className="relative h-48">
-                                    <img src={getImageUrl(movie.backdrop_path || movie.poster_path)} alt={movie.title} className="w-full h-full object-cover" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#15161c] to-transparent"></div>
-                                    <div className="absolute top-2 right-2 flex gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
-                                        <button
-                                            onClick={() => handleDelete(movie._id)}
-                                            className="bg-red-600 p-2 rounded-full text-white hover:bg-red-700 shadow-lg"
-                                            title="Delete Movie"
-                                        >
-                                            <Trash2 size={16} />
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="p-4">
-                                    <h3 className="text-lg font-bold truncate">{movie.title}</h3>
-                                    <div className="flex items-center gap-4 text-gray-400 text-sm mt-2">
-                                        <span className="flex items-center gap-1"><Calendar size={14} /> {movie.release_date}</span>
-                                        <span className="flex items-center gap-1"><Clock size={14} /> {movie.runtime}m</span>
-                                        <span className="flex items-center gap-1 text-yellow-500"><Star size={14} fill="currentColor" /> {movie.vote_average}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+            <dialog ref={deleteRef} aria-labelledby="delete-title" className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-white/15 bg-surface text-white shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm">
+                <div className="p-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-500/15 text-red-400"><Trash2 size={20} /></span>
+                    <h2 id="delete-title" className="mt-4 text-lg font-bold">Delete Movie?</h2>
+                    <p className="mt-1.5 text-sm text-slate-400">
+                        Remove <span className="font-semibold text-white">{deleting?.title}</span> from the database? This cannot be undone.
+                    </p>
+                    <div className="mt-6 flex justify-end gap-3">
+                        <button onClick={() => deleteRef.current.close()} className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-white/10">Cancel</button>
+                        <button onClick={confirmDelete} className="rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold hover:bg-red-600">Delete Movie</button>
                     </div>
-                )
-            }
-        </div >
+                </div>
+            </dialog>
+
+            {editing && (
+                <MovieForm movie={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); fetchMovies(); }} />
+            )}
+        </div>
     );
 };
 
 export default MoviesTab;
-
-
-
-
-

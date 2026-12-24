@@ -197,7 +197,7 @@ const Navbar = () => {
           py-[0.7rem]
           transition-all duration-500 ease-in-out
           border-b border-white/0
-          ${scrolled ? "bg-[#09090B]/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50" : "bg-transparent"}
+          ${scrolled ? "bg-page/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50" : "bg-transparent"}
         `}
       >
         {/* LOGO */}
@@ -214,7 +214,7 @@ const Navbar = () => {
           className="
             opacity-0 hidden lg:flex items-center gap-1 xl:gap-2
             p-1.5 rounded-full
-            bg-black/45 border border-white/15
+            bg-white/5 in-[.on-dark]:bg-black/45 border border-white/15
             backdrop-blur-md shadow-lg shadow-black/20
             hover:border-white/10 transition-colors duration-300
           "
@@ -239,7 +239,7 @@ const Navbar = () => {
           {showSearch ? (
             <div
               ref={searchContainerRef}
-              className="flex items-center bg-[#15161c] sm:bg-white/5 backdrop-blur-md rounded-full px-3 py-2 sm:py-1.5 border border-white/10 absolute inset-x-4 top-full sm:relative sm:inset-x-auto sm:top-auto sm:w-64 shadow-2xl origin-right"
+              className="flex items-center bg-surface sm:bg-white/5 backdrop-blur-md rounded-full px-3 py-2 sm:py-1.5 border border-white/10 absolute inset-x-4 top-full sm:relative sm:inset-x-auto sm:top-auto sm:w-64 shadow-2xl origin-right"
             >
               <SearchIcon size={16} className="text-primary min-w-[16px]" />
               <input
@@ -255,7 +255,7 @@ const Navbar = () => {
               <XIcon size={16} className="text-gray-400 cursor-pointer hover:text-white transition-colors min-w-[16px]" onClick={() => setShowSearch(false)} />
 
               {query.length > 0 && suggestions.length > 0 && (
-                <div className="absolute top-full left-0 mt-2 w-full bg-[#1a1c29] border border-white/10 rounded-lg shadow-xl overflow-hidden z-20 animate-in slide-in-from-top-2 duration-300">
+                <div className="absolute top-full left-0 mt-2 w-full bg-surface border border-white/10 rounded-lg shadow-xl overflow-hidden z-20 animate-in slide-in-from-top-2 duration-300">
                   {suggestions.map((movie) => (
                     <div
                       key={movie._id}
@@ -355,6 +355,7 @@ const Navbar = () => {
                 </NavLink>
               ))}
             </nav>
+
           </aside>
         </div>
       )}

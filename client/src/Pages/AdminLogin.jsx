@@ -56,8 +56,8 @@ const AdminLogin = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0b0c15] text-white flex items-center justify-center p-4">
-            <div className="w-full max-w-md bg-[#15161c] p-8 rounded-2xl border border-gray-800 shadow-2xl">
+        <div className="min-h-screen bg-page text-white flex items-center justify-center p-4">
+            <div className="w-full max-w-md bg-surface p-8 rounded-2xl border border-gray-800 shadow-2xl">
                 <h2 className="text-3xl font-bold text-center text-[#ff3366] mb-8">Admin Verification</h2>
 
                 {step === 1 ? (
@@ -69,7 +69,7 @@ const AdminLogin = () => {
                                 name="username"
                                 value={formData.username}
                                 onChange={handleChange}
-                                className="w-full bg-[#0b0c15] border border-gray-800 rounded-lg p-3 text-white focus:border-[#ff3366] outline-none transition"
+                                className="w-full bg-page border border-gray-800 rounded-lg p-3 text-white focus:border-[#ff3366] outline-none transition"
                                 placeholder="Enter Username"
                                 required
                             />
@@ -81,7 +81,7 @@ const AdminLogin = () => {
                                 name="password"
                                 value={formData.password}
                                 onChange={handleChange}
-                                className="w-full bg-[#0b0c15] border border-gray-800 rounded-lg p-3 text-white focus:border-[#ff3366] outline-none transition"
+                                className="w-full bg-page border border-gray-800 rounded-lg p-3 text-white focus:border-[#ff3366] outline-none transition"
                                 placeholder="Enter Password"
                                 required
                             />
@@ -107,7 +107,7 @@ const AdminLogin = () => {
                                 name="otp"
                                 value={formData.otp}
                                 onChange={handleChange}
-                                className="w-full bg-[#0b0c15] border border-gray-800 rounded-lg p-3 text-white text-center text-2xl tracking-widest focus:border-[#ff3366] outline-none transition"
+                                className="w-full bg-page border border-gray-800 rounded-lg p-3 text-white text-center text-2xl tracking-widest focus:border-[#ff3366] outline-none transition"
                                 maxLength="6"
                                 placeholder="000000"
                                 required
