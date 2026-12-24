@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { assets } from "../assets/assets.js";
+import Brand from "./Brand";
 import { MenuIcon, SearchIcon, XIcon, TicketPlus, Home, Film, MapPin, Rocket, Heart } from "lucide-react";
 import { IoStar } from "react-icons/io5";
 import gsap from "gsap";
@@ -194,17 +194,17 @@ const Navbar = () => {
         className={`
           page-x fixed top-0 left-0 z-50 w-full
           flex items-center justify-between
-          py-4
+          py-[0.7rem]
           transition-all duration-500 ease-in-out
           border-b border-white/0
-          ${scrolled ? "bg-[#09090B]/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50 py-2.5" : "bg-transparent py-5"}
+          ${scrolled ? "bg-[#09090B]/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50" : "bg-transparent"}
         `}
       >
         {/* LOGO */}
         <div ref={logoRef} className="opacity-0 shrink-0">
           <NavLink to="/" end className="group block relative">
             <div className="absolute -inset-2 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-            <img src={assets.logo} alt="Logo" className="-translate-x-[14%] w-24 md:w-32 h-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" />
+            <span className="relative z-10 block"><Brand /></span>
           </NavLink>
         </div>
 
@@ -235,7 +235,7 @@ const Navbar = () => {
         </div>
 
         {/* ACTIONS */}
-        <div ref={actionsRef} className="opacity-0 flex items-center gap-3 sm:gap-6">
+        <div ref={actionsRef} className="opacity-0 flex items-center gap-2 sm:gap-6">
           {showSearch ? (
             <div
               ref={searchContainerRef}
@@ -282,7 +282,7 @@ const Navbar = () => {
             <button
               onClick={openSignIn}
               className="
-                btn-shimmer whitespace-nowrap px-5 sm:px-7 py-2.5
+                btn-shimmer whitespace-nowrap px-4 sm:px-7 py-2.5
                 bg-primary hover:bg-primary-dull
                 text-white text-sm font-bold rounded-full
                 shadow-lg shadow-primary/25
@@ -327,7 +327,7 @@ const Navbar = () => {
             className="absolute right-0 top-0 flex h-full w-72 max-w-[80vw] flex-col overflow-y-auto border-l border-white/10 bg-surface text-white shadow-2xl shadow-black/60"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <img src={assets.logo} alt="Angel CineWorld" className="w-24" />
+              <Brand />
               <button
                 onClick={closeMenu}
                 aria-label="Close menu"
