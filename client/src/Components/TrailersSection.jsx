@@ -1,8 +1,7 @@
-import React, { useLayoutEffect, useRef, useState } from "react"
+import React, { useState } from "react"
 import { PlayCircleIcon } from "lucide-react"
 import { dummyTrailers } from "../assets/assets"
-import BlurCircle from "./BlurCircle"
-import gsap from "gsap"
+import { reveal } from "../Lib/reveal"
 
 const getEmbedUrl = (url) => {
     const id = url.split("v=")[1]
@@ -12,29 +11,15 @@ const getEmbedUrl = (url) => {
 const TrailersSection = () => {
     const [currentIndex, setCurrentIndex] = useState(0)
 
-    const animRef = useRef(null)
-
-    // ✅ GSAP animation (THIS WORKS)
-    useLayoutEffect(() => {
-        gsap.fromTo(
-            animRef.current,
-            { opacity: 0, y: 30 },
-            { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }
-        )
-    }, [currentIndex])
-
     return (
-        <div className="px-6 md:px-16 lg:px-24 xl:px-44 py-20 relative overflow-hidden">
+        <div className="px-6 md:px-16 lg:px-24 xl:px-44 py-16">
 
-            <h2 className="text-white text-2xl font-semibold mb-6">
+            <h2 ref={reveal} className="reveal-up text-white text-2xl sm:text-3xl font-bold tracking-tight mb-8">
                 Trailers
             </h2>
 
-            <div className="relative bg-[#2f2f2f] rounded-2xl overflow-hidden shadow-2xl">
-                <BlurCircle top="-120px" right="-120px" />
-
-                {/* ✅ GSAP SAFE WRAPPER */}
-                <div ref={animRef} className="relative pt-[56.25%]">
+            <div ref={reveal} className="reveal-scale bg-surface border border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+                <div key={currentIndex} className="hero-entrance relative pt-[56.25%]">
                     <iframe
                         key={dummyTrailers[currentIndex].videoUrl}
                         src={getEmbedUrl(dummyTrailers[currentIndex].videoUrl)}
@@ -47,24 +32,22 @@ const TrailersSection = () => {
             </div>
 
             {/* 🎞 THUMBNAILS */}
-            <div className="mt-6 flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+            <div className="stagger mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                 {dummyTrailers.map((trailer, index) => (
-                    <div
-                        key={index}
+                    <div key={index} ref={reveal} className="reveal-up">
+                    <button
+                        type="button"
                         onClick={() => setCurrentIndex(index)}
-                        className={`
-              relative min-w-[220px] h-[120px] shrink-0
-              rounded-xl overflow-hidden cursor-pointer
-              transition duration-300
-              ${index === currentIndex ? "ring-2 ring-[#ff3366] scale-105" : "opacity-60 hover:opacity-100 hover:scale-[1.02]"}
-            `}
+                        aria-label={`Play trailer ${index + 1}`}
+                        className={`group relative block aspect-video w-full overflow-hidden rounded-xl border-2 cursor-pointer transition-all duration-300 ${index === currentIndex ? "border-primary shadow-lg shadow-primary/20" : "border-white/10 opacity-75 hover:border-white/30 hover:opacity-100"}`}
                     >
                         <img
                             src={trailer.image}
                             alt="trailer"
-                            className="w-full h-full object-cover brightness-75 hover:brightness-100 transition"
+                            className="w-full h-full object-cover brightness-75 transition duration-500 group-hover:scale-105 group-hover:brightness-100"
                         />
-                        <PlayCircleIcon className="absolute inset-0 m-auto w-10 h-10 text-white drop-shadow-lg" />
+                        <PlayCircleIcon className="absolute inset-0 m-auto w-10 h-10 text-white drop-shadow-lg transition-transform group-hover:scale-110" />
+                    </button>
                     </div>
                 ))}
             </div>

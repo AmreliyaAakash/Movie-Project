@@ -4,7 +4,7 @@ import { assets } from "../assets/assets.js";
 import { MenuIcon, SearchIcon, XIcon, TicketPlus } from "lucide-react";
 import { IoStar } from "react-icons/io5";
 import gsap from "gsap";
-import { useClerk, UserButton, useUser } from "@clerk/clerk-react";
+import { useClerk, UserButton, useUser } from "@clerk/react";
 import { isReleased } from "../Lib/utils";
 
 const Navbar = () => {
@@ -22,6 +22,7 @@ const Navbar = () => {
 
   // New Refs for Entrance Animation
   const navRef = useRef(null);
+  const progressRef = useRef(null);
   const logoRef = useRef(null);
   const desktopMenuRef = useRef(null);
   const actionsRef = useRef(null);
@@ -63,7 +64,8 @@ const Navbar = () => {
           duration: 1,
           ease: "power4.out",
           stagger: 0.15,
-          delay: 0.2
+          delay: 0.2,
+          clearProps: "transform"
         }
       );
     }, navRef);
@@ -74,9 +76,12 @@ const Navbar = () => {
   /* Detect Scroll */
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 60);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -157,18 +162,24 @@ const Navbar = () => {
   return (
     <>
       <div
+        ref={progressRef}
+        style={{ transform: "scaleX(0)" }}
+        aria-hidden="true"
+        className="fixed top-0 left-0 z-[55] h-[3px] w-full origin-left pointer-events-none bg-gradient-to-r from-primary to-[#FF758F] shadow-[0_0_12px_rgba(248,69,101,0.65)]"
+      />
+      <div
         ref={navRef}
         className={`
           fixed top-0 left-0 z-50 w-full
           flex items-center justify-between
-          px-6 md:px-16 lg:px-24 py-4
+          px-4 sm:px-6 md:px-16 lg:px-8 xl:px-24 py-4
           transition-all duration-500 ease-in-out
           border-b border-white/0
-          ${scrolled ? "bg-[#0b0c15]/80 backdrop-blur-2xl border-white/5 shadow-2xl py-3" : "bg-transparent py-5"}
+          ${scrolled ? "bg-[#09090B]/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50 py-2.5" : "bg-transparent py-5"}
         `}
       >
         {/* LOGO */}
-        <div ref={logoRef} className="opacity-0">
+        <div ref={logoRef} className="opacity-0 shrink-0">
           <NavLink to="/" end className="group block relative">
             <div className="absolute -inset-2 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             <img src={assets.logo} alt="Logo" className="w-24 md:w-32 h-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" />
@@ -179,9 +190,9 @@ const Navbar = () => {
         <div
           ref={desktopMenuRef}
           className="
-            opacity-0 hidden md:flex items-center gap-2
+            opacity-0 hidden lg:flex items-center gap-1 xl:gap-2
             p-1.5 rounded-full
-            bg-white/5 border border-white/5
+            bg-black/45 border border-white/15
             backdrop-blur-md shadow-lg shadow-black/20
             hover:border-white/10 transition-colors duration-300
           "
@@ -192,7 +203,7 @@ const Navbar = () => {
               to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
               end={item === "Home"}
               className={({ isActive }) => `
-                px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-500 relative overflow-hidden group
+                px-3 xl:px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-500 relative overflow-hidden group
                 ${isActive ? "text-white bg-white/10 shadow-inner" : "text-gray-400 hover:text-white hover:bg-white/5"}
               `}
             >
@@ -202,11 +213,11 @@ const Navbar = () => {
         </div>
 
         {/* ACTIONS */}
-        <div ref={actionsRef} className="opacity-0 flex items-center gap-6">
+        <div ref={actionsRef} className="opacity-0 flex items-center gap-3 sm:gap-6">
           {showSearch ? (
             <div
               ref={searchContainerRef}
-              className="flex items-center bg-white/5 backdrop-blur-md rounded-full px-3 py-1.5 border border-white/10 relative w-auto md:w-64 shadow-2xl origin-right"
+              className="flex items-center bg-[#15161c] sm:bg-white/5 backdrop-blur-md rounded-full px-3 py-2 sm:py-1.5 border border-white/10 absolute inset-x-4 top-full sm:relative sm:inset-x-auto sm:top-auto sm:w-64 shadow-2xl origin-right"
             >
               <SearchIcon size={16} className="text-primary min-w-[16px]" />
               <input
@@ -249,11 +260,11 @@ const Navbar = () => {
             <button
               onClick={openSignIn}
               className="
-                px-7 py-2.5
-                bg-gradient-to-r from-[#ff3366] to-[#ff1f4b]
+                btn-shimmer whitespace-nowrap px-5 sm:px-7 py-2.5
+                bg-primary hover:bg-primary-dull
                 text-white text-sm font-bold rounded-full
-                shadow-[0_0_20px_rgba(255,51,102,0.4)]
-                hover:shadow-[0_0_30px_rgba(255,51,102,0.6)]
+                shadow-lg shadow-primary/25
+                hover:shadow-primary/40
                 hover:scale-105 active:scale-95
                 transition-all duration-300
                 border border-white/10
@@ -264,7 +275,7 @@ const Navbar = () => {
           ) : (
             <div className="flex items-center gap-4">
               {/* User Button styling is handled by Clerk */}
-              <UserButton afterSignOutUrl="/">
+              <UserButton>
                 <UserButton.MenuItems>
                   <UserButton.Action label="My Bookings" labelIcon={<TicketPlus size={14} />} onClick={() => navigate('/my-bookings')} />
                 </UserButton.MenuItems>
@@ -274,7 +285,7 @@ const Navbar = () => {
 
           <button
             onClick={() => !isAnimating.current && setMenuOpen(true)}
-            className="md:hidden p-2 text-white/80 hover:text-white transition hover:rotate-90 duration-300"
+            className="lg:hidden p-2 text-white/80 hover:text-white transition hover:rotate-90 duration-300"
           >
             <MenuIcon size={28} />
           </button>
@@ -298,7 +309,7 @@ const Navbar = () => {
             <XIcon size={28} />
           </button>
 
-          <div className="flex flex-col items-center gap-8 w-full px-10">
+          <div className="flex flex-col items-center gap-5 sm:gap-8 w-full px-10">
             {["Home", "Movies", "Theaters", "Releases", "Favorites"].map(
               (item, i) => (
                 <NavLink
@@ -309,7 +320,7 @@ const Navbar = () => {
                   onClick={closeMenu}
                   className={({ isActive }) => `
                     text-4xl font-extrabold tracking-tight transition-all duration-500
-                    ${isActive ? "text-transparent bg-clip-text bg-gradient-to-r from-[#ff3366] to-white scale-110" : "text-gray-600 hover:text-white"}
+                    ${isActive ? "text-transparent bg-clip-text bg-gradient-to-r from-[#F84565] to-white scale-110" : "text-gray-600 hover:text-white"}
                   `}
                 >
                   {item}

@@ -1,12 +1,9 @@
 import { StarIcon } from "lucide-react"
 import { useNavigate } from "react-router-dom"
-import { useEffect, useRef, useState } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useEffect, useState } from "react"
 import timeFormat from "../Lib/TimeFormate"
 import { getImageUrl } from "../Lib/utils"
-
-gsap.registerPlugin(ScrollTrigger)
+import { reveal } from "../Lib/reveal"
 
 const MovieCard = ({ movie, limitIndex, limitCount }) => {
     // ✅ LIMIT LOGIC (ONLY WORKS WHEN PROPS ARE PASSED)
@@ -19,7 +16,6 @@ const MovieCard = ({ movie, limitIndex, limitCount }) => {
     }
 
     const navigate = useNavigate()
-    const cardRef = useRef(null)
 
     /* ================= COUNTDOWN LOGIC ================= */
     const [timeLeft, setTimeLeft] = useState(null)
@@ -69,40 +65,24 @@ const MovieCard = ({ movie, limitIndex, limitCount }) => {
         return () => clearInterval(timer)
     }, [movie])
 
-    useEffect(() => {
-        gsap.fromTo(
-            cardRef.current,
-            { opacity: 0, y: 40, scale: 0.95 },
-            {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: cardRef.current,
-                    start: "top 85%",
-                },
-            }
-        )
-    }, [])
-
     const releaseYear = new Date(movie.release_date).getFullYear();
     const isValidDate = !isNaN(releaseYear);
 
     return (
+        <div ref={reveal} className="reveal-up w-full h-full">
         <div
-            ref={cardRef}
-            className="relative group flex flex-col justify-between p-3 w-full bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300"
+            className="relative group flex h-full flex-col justify-between p-3 w-full bg-surface border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/40"
         >
+            <div className="overflow-hidden rounded-lg">
             <img
                 onClick={() => navigate(`/movies/${movie._id}`)}
                 src={getImageUrl(movie.backdrop_path)}
                 alt={movie.title}
-                className="rounded-lg h-52 w-full object-cover cursor-pointer"
+                className="rounded-lg h-52 w-full object-cover object-top cursor-pointer transition-transform duration-500 group-hover:scale-105"
             />
+            </div>
 
-            <p className="font-semibold mt-2 truncate">{movie.title}</p>
+            <p className="font-display font-bold mt-3 truncate transition-colors group-hover:text-primary">{movie.title}</p>
 
             <p className="text-sm text-gray-400 mt-2">
                 {isValidDate ? releaseYear : "TBA"} ●{" "}
@@ -114,7 +94,7 @@ const MovieCard = ({ movie, limitIndex, limitCount }) => {
                 {isReleased ? (
                     <button
                         onClick={() => navigate(`/movies/${movie._id}`)}
-                        className="px-4 py-2 text-xs bg-primary rounded-full hover:bg-primary/80 transition"
+                        className="px-4 py-2 text-xs bg-primary rounded-full font-semibold hover:bg-primary-dull transition active:scale-95"
                     >
                         Buy Tickets
                     </button>
@@ -135,6 +115,7 @@ const MovieCard = ({ movie, limitIndex, limitCount }) => {
                     {movie.vote_average.toFixed(1)}
                 </p>
             </div>
+        </div>
         </div>
     )
 }
