@@ -22,7 +22,15 @@ body{
 }
 
 :root { --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1); }
-html { scroll-behavior: smooth; }
+/* All Tailwind sizes are in rem, so this scales the whole UI up on large screens (16px until ~1600px wide) */
+html { scroll-behavior: smooth; font-size: clamp(1rem, 0.5vw + 0.5rem, 1.75rem); }
+/* One content column shared by header, footer and every page: 80rem wide, same side gutter everywhere */
+.page-x {
+  --gutter: 1rem;
+  padding-inline: max(var(--gutter), (100% - 80rem) / 2 + var(--gutter));
+}
+@media (min-width: 40rem) { .page-x { --gutter: 1.5rem; } }
+@media (min-width: 64rem) { .page-x { --gutter: 2rem; } }
 ::selection { background: rgb(248 69 101 / 0.3); color: white; }
 h1, h2, h3 { font-family: var(--font-display); }
 

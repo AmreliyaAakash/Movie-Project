@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from '@clerk/react';
 import { dummyBookingData } from '../assets/assets';
 import { formatCurrency, formatDate, formatTime, getImageUrl } from '../Lib/utils';
 import { IoCalendarOutline, IoTimeOutline, IoTicketOutline, IoCloseCircleOutline, IoAlertCircleOutline } from "react-icons/io5";

@@ -7,7 +7,7 @@ import Loading from '../Components/Loading'
 import BlurLoader from '../Components/BlurLoader'
 import { formatTime } from '../Lib/utils'
 import toast from 'react-hot-toast'
-import { useClerk } from "@clerk/clerk-react";
+import { useClerk } from "@clerk/react";
 
 const SeatLayout = () => {
   const { id, date } = useParams()
@@ -355,7 +355,7 @@ const SeatLayout = () => {
     <div className="min-h-screen bg-[#0b0c15] text-white font-sans overflow-x-hidden">
 
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-[#0b0c15]/80 backdrop-blur-md border-b border-gray-800 px-6 py-4 flex items-center justify-between">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-[#0b0c15]/80 backdrop-blur-md border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-white/10 rounded-full transition">
           <ChevronLeft />
         </button>
@@ -395,7 +395,7 @@ const SeatLayout = () => {
         </div>
 
         {/* LEGEND */}
-        <div className="flex justify-center gap-8 mb-10 text-xs text-gray-400">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-10 text-xs text-gray-400">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded bg-[#1a1a2e] border border-gray-600"></div>
             Available
@@ -412,7 +412,7 @@ const SeatLayout = () => {
 
         {/* SEATS */}
         <div className="overflow-x-auto pb-10">
-          <div className="min-w-[600px] flex flex-col items-center">
+          <div className="w-max min-w-full flex flex-col items-center">
             {seatCategories.map(category => (
               <div key={category.name} className="mb-8 w-full">
                 <p className="text-center text-xs font-bold text-gray-500 mb-4 tracking-widest uppercase flex items-center justify-center gap-4">
@@ -430,21 +430,21 @@ const SeatLayout = () => {
       {/* BOTTOM SUMMARY BAR */}
       {selectedSeats.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 bg-[#15161c]/95 backdrop-blur-lg border-t border-gray-800 p-4 z-50 animate-slide-up">
-          <div className="max-w-6xl mx-auto flex justify-between items-center">
-            <div>
+          <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <div className="min-w-0">
               <p className="text-gray-400 text-xs mb-1">Selected Seats ({selectedSeats.length})</p>
               <p className="font-bold text-white text-lg font-mono">
                 {selectedSeats.map(s => s.id).join(", ")}
               </p>
             </div>
-            <div className="flex items-center gap-8">
-              <div className="text-right">
+            <div className="flex grow items-center justify-between gap-4 sm:grow-0 sm:gap-8">
+              <div className="sm:text-right">
                 <p className="text-gray-400 text-xs mb-1">Total Amount</p>
                 <p className="font-black text-2xl text-[#ff3366]">₹{totalAmount}</p>
               </div>
               <button
                 onClick={handleProceed}
-                className="bg-[#ff3366] hover:bg-[#ff1f4b] px-8 py-3 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(255,51,102,0.4)] transition-all transform hover:scale-105 active:scale-95"
+                className="bg-[#ff3366] hover:bg-[#ff1f4b] px-5 sm:px-8 py-3 rounded-xl font-bold sm:text-lg shadow-[0_0_20px_rgba(255,51,102,0.4)] transition-all transform hover:scale-105 active:scale-95"
               >
                 Book Ticket
               </button>

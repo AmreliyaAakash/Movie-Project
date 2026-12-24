@@ -78,7 +78,7 @@ const MovieCard = ({ movie, limitIndex, limitCount }) => {
                 onClick={() => navigate(`/movies/${movie._id}`)}
                 src={getImageUrl(movie.backdrop_path)}
                 alt={movie.title}
-                className="rounded-lg h-52 w-full object-cover object-top cursor-pointer transition-transform duration-500 group-hover:scale-105"
+                className="rounded-lg aspect-video w-full object-cover object-top cursor-pointer transition-transform duration-500 group-hover:scale-105"
             />
             </div>
 

@@ -192,9 +192,9 @@ const Navbar = () => {
       <div
         ref={navRef}
         className={`
-          fixed top-0 left-0 z-50 w-full
+          page-x fixed top-0 left-0 z-50 w-full
           flex items-center justify-between
-          px-4 sm:px-6 md:px-16 lg:px-8 xl:px-24 py-4
+          py-4
           transition-all duration-500 ease-in-out
           border-b border-white/0
           ${scrolled ? "bg-[#09090B]/90 backdrop-blur-lg border-white/10 shadow-2xl shadow-black/50 py-2.5" : "bg-transparent py-5"}
@@ -204,7 +204,7 @@ const Navbar = () => {
         <div ref={logoRef} className="opacity-0 shrink-0">
           <NavLink to="/" end className="group block relative">
             <div className="absolute -inset-2 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-            <img src={assets.logo} alt="Logo" className="w-24 md:w-32 h-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" />
+            <img src={assets.logo} alt="Logo" className="-translate-x-[14%] w-24 md:w-32 h-auto object-contain relative z-10 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" />
           </NavLink>
         </div>
 

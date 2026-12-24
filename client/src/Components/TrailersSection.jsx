@@ -12,7 +12,7 @@ const TrailersSection = () => {
     const [currentIndex, setCurrentIndex] = useState(0)
 
     return (
-        <div className="px-6 md:px-16 lg:px-24 xl:px-44 py-16">
+        <div className="page-x py-16">
 
             <h2 ref={reveal} className="reveal-up text-white text-2xl sm:text-3xl font-bold tracking-tight mb-8">
                 Trailers
