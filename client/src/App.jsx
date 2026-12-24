@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useLayoutEffect } from 'react'
 import Navbar from './Components/Navbar'
-import { Route, Routes, Navigate, Outlet } from 'react-router-dom'
+import { Route, Routes, Navigate, Outlet, useLocation } from 'react-router-dom'
 import Home from './Pages/Home.jsx'
 import Movies from './Pages/Movies'
 import MovieDetails from './Pages/MovieDetails'
@@ -20,6 +20,13 @@ import ScrollToTop from './Components/ScrollToTop'
 
 const App = () => {
   const [loading, setLoading] = useState(true);
+  const { pathname } = useLocation();
+
+  // Light/dark is an admin panel setting; public pages are always dark.
+  useLayoutEffect(() => {
+    const saved = pathname.startsWith('/admin') && localStorage.getItem('theme');
+    document.documentElement.dataset.theme = saved || 'dark';
+  }, [pathname]);
 
   useEffect(() => {
     // Simulate loading time

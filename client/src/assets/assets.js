@@ -115,7 +115,7 @@ export const dummyShowsData = [
         "_id": "552524",
         "id": 552524,
         "title": "Lilo & Stitch",
-        "overview": "The wildly funny and touching story of a lonely Hawaiian girl and the fugitive alien who helps to mend her broken family.",
+        "overview": "Lilo, a spirited and lonely young Hawaiian girl, adopts what she believes is an ordinary stray puppy from the local shelter. She soon discovers that “Stitch” is actually a mischievous fugitive alien engineered to cause chaos across the galaxy. Together, they navigate comic mishaps and interstellar pursuers while discovering the true meaning of ‘ohana’ and mending Lilo’s broken family.",
         "poster_path": "https://image.tmdb.org/t/p/original/mKKqV23MQ0uakJS8OCE2TfV5jNS.jpg",
         "backdrop_path": "https://image.tmdb.org/t/p/original/7Zx3wDG5bBtcfk8lcnCWDOLM4Y4.jpg",
         "genres": [

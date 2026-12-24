@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./src/assets/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.dataset.theme = (location.pathname.startsWith("/admin") && localStorage.getItem("theme")) || "dark";</script>
     <title>Angel CineWorld</title>
   </head>
   <body>
