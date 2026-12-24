@@ -61,7 +61,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white font-sans">
+    <div className="min-h-screen bg-page text-white font-sans">
 
       {/* Hero Section */}
       {featuredMovie && (
@@ -73,8 +73,8 @@ const Home = () => {
               className="hero-ken-burns w-full h-full object-cover opacity-60"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/70 to-transparent z-10"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/40 z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-page via-page/70 to-transparent z-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-page via-transparent to-page/40 z-10"></div>
 
           <div className="page-x relative z-20 flex min-h-screen flex-col justify-center pt-24 pb-20">
             <div ref={heroContentRef} className="max-w-2xl space-y-5">

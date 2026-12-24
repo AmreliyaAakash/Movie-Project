@@ -30,10 +30,10 @@ const Releases = () => {
     if (loading) return <Preloader />;
 
     return (
-        <div className="min-h-screen bg-[#09090B] text-white page-x pt-32 pb-20">
+        <div className="min-h-screen bg-page text-white page-x pt-32 pb-20">
             <div className="flex flex-col items-center text-center mb-16">
                 <IoRocketOutline className="text-6xl text-primary mb-4 animate-bounce" />
-                <h1 className="text-4xl font-bold mb-2">Upcoming Releases</h1>
+                <h1 className="text-4xl font-extrabold mb-2">Upcoming Releases</h1>
                 <p className="text-gray-400 max-w-md">
                     Explore the latest additions to our collection.
                 </p>

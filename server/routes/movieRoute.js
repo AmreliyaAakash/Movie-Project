@@ -54,6 +54,18 @@ router.post('/', async (req, res) => {
     }
 });
 
+// UPDATE movie by ID
+router.put('/:id', async (req, res) => {
+    try {
+        const movie = await Movie.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+        if (!movie) return res.status(404).json({ error: "Movie not found" });
+        res.json({ message: "Movie Updated", movie });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to update movie", details: error.message });
+    }
+});
+
 // DELETE movie by ID
 router.delete('/:id', async (req, res) => {
     try {

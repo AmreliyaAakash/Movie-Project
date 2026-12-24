@@ -53,11 +53,11 @@ const Movies = () => {
   if (loading) return <Preloader />;
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16">
+    <div className="min-h-screen bg-page text-white font-sans page-x pt-32 pb-16">
       <div className="max-w-7xl mx-auto">
         <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-red-600 bg-clip-text text-transparent">Explore Movies</h1>
+            <h1 className="text-3xl font-extrabold bg-gradient-to-r from-primary to-red-600 bg-clip-text text-transparent">Explore Movies</h1>
             <p className="text-gray-400 mt-2">Discover new favorites across all genres</p>
           </div>
 
@@ -86,7 +86,7 @@ const Movies = () => {
               onClick={() => setSelectedGenre(genre)}
               className={`px-6 py-2 rounded-full text-sm font-semibold transition-all ${selectedGenre === genre
                 ? 'bg-primary text-white shadow-lg shadow-primary/30'
-                : 'bg-surface text-gray-400 hover:bg-[#333] hover:text-white'
+                : 'bg-surface text-gray-400 hover:bg-gray-700 hover:text-white'
                 }`}
             >
               {genre}

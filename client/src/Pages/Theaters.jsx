@@ -5,16 +5,16 @@ import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
 const Theaters = () => {
     console.log("Theaters Component Mounted");
     return (
-        <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16 flex flex-col items-center">
+        <div className="min-h-screen bg-page text-white font-sans page-x pt-32 pb-16 flex flex-col items-center">
             <div className="max-w-7xl w-full">
-                <h1 className="text-4xl font-bold mb-8 flex items-center gap-3">
+                <h1 className="text-4xl font-extrabold mb-8 flex items-center gap-3">
                     <IoLocationOutline className="text-primary" />
                     Our Locations
                 </h1>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Info Side */}
-                    <div className="bg-[#15161c] p-8 rounded-2xl border border-gray-800 h-fit space-y-6 shadow-xl">
+                    <div className="bg-surface p-8 rounded-2xl border border-gray-800 h-fit space-y-6 shadow-xl">
                         <div>
                             <h2 className="text-2xl font-bold text-white mb-2">Angel CineWorld</h2>
                             <p className="text-gray-400">Premium Cinema Experience</p>
@@ -56,7 +56,7 @@ const Theaters = () => {
                     </div>
 
                     {/* Map Side */}
-                    <div className="lg:col-span-2 bg-[#15161c] p-2 rounded-2xl border border-gray-800 relative group overflow-hidden shadow-xl">
+                    <div className="lg:col-span-2 bg-surface p-2 rounded-2xl border border-gray-800 relative group overflow-hidden shadow-xl">
 
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.3940524911495!2d71.21867206263595!3d21.600128959997406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395880c0fa3a4eef%3A0x5843bbdf4ee147c9!2sAngel%20CineWorld!5e0!3m2!1sen!2sin!4v1770025696418!5m2!1sen!2sin"

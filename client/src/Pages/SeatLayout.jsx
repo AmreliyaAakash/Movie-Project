@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { showtimesFor } from '../Lib/showtimes'
 import { ClockIcon, ChevronLeft, Armchair } from 'lucide-react'
 import { dummyDateTimeData, dummyShowsData, assets } from '../assets/assets'
 import Loading from '../Components/Loading'
@@ -14,7 +15,9 @@ const SeatLayout = () => {
   const navigate = useNavigate()
 
   const [selectedSeats, setSelectedSeats] = useState([])
-  const [selectedTime, setSelectedTime] = useState(null)
+  // the movie page passes the chosen showtime as ?time=HH:MM
+  const [searchParams] = useSearchParams()
+  const [selectedTime, setSelectedTime] = useState(() => showtimesFor(date).find(t => t.time === searchParams.get('time')) ?? null)
   const [show, setShow] = useState(null)
   const [isBooking, setIsBooking] = useState(false)
 
@@ -104,17 +107,7 @@ const SeatLayout = () => {
   ]
 
   /* ================= SHOWTIMES ================= */
-  const getShowtimes = () => {
-    if (show.dateTime[date]) return show.dateTime[date]
-    return [
-      { time: "10:00", seats: [] },
-      { time: "13:00", seats: [] },
-      { time: "16:00", seats: [] },
-      { time: "19:00", seats: [] },
-      { time: "22:00", seats: [] }
-    ]
-  }
-  const showtimes = getShowtimes()
+  const showtimes = showtimesFor(date)
 
   /* ================= SEAT CLICK ================= */
   const handleSeatClick = (seatId, category) => {
@@ -162,14 +155,14 @@ const SeatLayout = () => {
                     ? "bg-gray-800 text-gray-600 cursor-not-allowed border border-gray-700"
                     : isSelected
                       ? "bg-primary text-white shadow-[0_0_15px_#ff3366] scale-110 z-10 border-none"
-                      : `bg-[#1a1a2e] border ${category.color}`
+                      : `bg-surface border ${category.color}`
                   }
                                 `}
               >
                 {i + 1}
                 {/* Armrest details for realism */}
-                <div className={`absolute -left-1 bottom-1 w-1 h-4 rounded-full ${isSelected ? 'bg-[#cc2952]' : isBooked ? 'bg-gray-700' : 'bg-[#2a2a3e]'}`}></div>
-                <div className={`absolute -right-1 bottom-1 w-1 h-4 rounded-full ${isSelected ? 'bg-[#cc2952]' : isBooked ? 'bg-gray-700' : 'bg-[#2a2a3e]'}`}></div>
+                <div className={`absolute -left-1 bottom-1 w-1 h-4 rounded-full ${isSelected ? 'bg-[#cc2952]' : isBooked ? 'bg-gray-700' : 'bg-gray-700'}`}></div>
+                <div className={`absolute -right-1 bottom-1 w-1 h-4 rounded-full ${isSelected ? 'bg-[#cc2952]' : isBooked ? 'bg-gray-700' : 'bg-gray-700'}`}></div>
               </button>
             </React.Fragment>
           )
@@ -299,13 +292,13 @@ const SeatLayout = () => {
   /* ================= BOOKING SCREEN ================= */
   if (isBooking) {
     return (
-      <div className="min-h-screen bg-[#09090B] text-white flex justify-center items-center p-4">
-        <div className="bg-[#15161c] p-8 rounded-2xl w-full max-w-lg border border-gray-800 shadow-2xl relative overflow-hidden">
+      <div className="min-h-screen bg-page text-white flex justify-center items-center p-4">
+        <div className="bg-surface p-8 rounded-2xl w-full max-w-lg border border-gray-800 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
 
           <h2 className="text-2xl font-bold mb-6 text-center">{show.movie.title}</h2>
 
-          <div className="space-y-4 bg-[#09090B] p-4 rounded-xl mb-6">
+          <div className="space-y-4 bg-page p-4 rounded-xl mb-6">
             <div className="flex justify-between text-gray-400 text-sm">
               <span>Selected Seats</span>
               <span className="text-white font-mono">{selectedSeats.map(s => s.id).join(", ")}</span>
@@ -352,10 +345,10 @@ const SeatLayout = () => {
 
   /* ================= MAIN SCREEN ================= */
   return (
-    <div className="min-h-screen bg-[#09090B] text-white font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-page text-white font-sans overflow-x-hidden">
 
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-[#09090B]/80 backdrop-blur-md border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-page/80 backdrop-blur-md border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-white/10 rounded-full transition">
           <ChevronLeft />
         </button>
@@ -397,7 +390,7 @@ const SeatLayout = () => {
         {/* LEGEND */}
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-10 text-xs text-gray-400">
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-[#1a1a2e] border border-gray-600"></div>
+            <div className="w-4 h-4 rounded bg-surface border border-gray-600"></div>
             Available
           </div>
           <div className="flex items-center gap-2">
@@ -405,7 +398,7 @@ const SeatLayout = () => {
             Selected
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-[#333]"></div>
+            <div className="w-4 h-4 rounded bg-gray-700"></div>
             Occupied
           </div>
         </div>
@@ -429,7 +422,7 @@ const SeatLayout = () => {
 
       {/* BOTTOM SUMMARY BAR */}
       {selectedSeats.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 bg-[#15161c]/95 backdrop-blur-lg border-t border-gray-800 p-4 z-50 animate-slide-up">
+        <div className="fixed bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-lg border-t border-gray-800 p-4 z-50 animate-slide-up">
           <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
             <div className="min-w-0">
               <p className="text-gray-400 text-xs mb-1">Selected Seats ({selectedSeats.length})</p>

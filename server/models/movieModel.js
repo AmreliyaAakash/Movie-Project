@@ -32,7 +32,8 @@ const movieSchema = new mongoose.Schema({
     casts: [
         {
             name: String,
-            profile_path: String
+            profile_path: String,
+            role: String
         }
     ],
     release_date: {
@@ -61,8 +62,12 @@ const movieSchema = new mongoose.Schema({
         executive: { type: Number, default: 200 },
         premium: { type: Number, default: 300 }
     },
-    budget: Number,
-    revenue: Number
+    budget: String, // free text such as "$100M (~₹835 Cr)", or a plain rupee amount
+    revenue: String,
+    status: String,
+    format: String,
+    certificate: String,
+    trailer: String // YouTube video id
 }, { timestamps: true });
 
 module.exports = mongoose.model('movies', movieSchema);
