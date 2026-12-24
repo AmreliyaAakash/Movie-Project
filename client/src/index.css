@@ -1,16 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 @import "tailwindcss";
 
 
 @theme{
   --color-primary: #F84565;
   --color-primary-dull: #D63854;
+  --color-surface: #0F141E;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
 }
 
 * {
-    font-family: "Poppins", sans-serif;
     scrollbar-width: thin;
-    scrollbar-color: #787777 #1e1e1e;
+    scrollbar-color: #1F2937 #09090B;
 }
 
 
@@ -19,5 +21,59 @@ body{
     background-color: #09090B;
 }
 
+:root { --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1); }
+html { scroll-behavior: smooth; }
+::selection { background: rgb(248 69 101 / 0.3); color: white; }
+h1, h2, h3 { font-family: var(--font-display); }
 
+.hero-artwork {
+  background:
+    radial-gradient(circle at 72% 32%, rgb(56 189 248 / 0.28) 0%, rgb(99 102 241 / 0.22) 28%, transparent 60%),
+    radial-gradient(circle at 82% 55%, rgb(248 69 101 / 0.18) 0%, transparent 50%),
+    linear-gradient(125deg, #09090B 0%, #111827 45%, #1E1B4B 78%, #0F172A 100%);
+}
 
+@keyframes kenBurns { 50% { transform: scale(1.08) translate3d(-1.5%, -0.8%, 0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes maskReveal {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 -0.25em 0); }
+}
+@keyframes cuePulse { 50% { transform: translate3d(0, 7px, 0); } }
+
+.hero-ken-burns { animation: kenBurns 24s ease-in-out infinite; }
+.hero-entrance { animation: fadeUp 0.8s var(--ease-cinematic) var(--hero-delay, 0ms) both; }
+.hero-title-reveal { animation: maskReveal 0.9s var(--ease-cinematic) var(--hero-delay, 180ms) both; }
+.scroll-cue-arrow { animation: cuePulse 2.2s ease-in-out infinite; }
+
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgb(255 255 255 / 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-cinematic);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after { transform: translateX(120%); }
+
+/* Scroll reveal: .is-visible is added by Lib/reveal.js */
+.reveal-up, .reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.75s var(--ease-cinematic), transform 0.75s var(--ease-cinematic);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-scale { transform: translate3d(0, 24px, 0) scale(0.96); }
+.is-visible { opacity: 1; transform: none; }
+.stagger > :nth-child(4n+2) { --reveal-delay: 95ms; }
+.stagger > :nth-child(4n+3) { --reveal-delay: 190ms; }
+.stagger > :nth-child(4n+4) { --reveal-delay: 285ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-ken-burns, .hero-entrance, .hero-title-reveal, .scroll-cue-arrow { animation: none; }
+  .reveal-up, .reveal-scale { opacity: 1; transform: none; transition: none; }
+  .btn-shimmer::after { transition: none; }
+}
