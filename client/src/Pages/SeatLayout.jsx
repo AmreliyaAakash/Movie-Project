@@ -161,7 +161,7 @@ const SeatLayout = () => {
                                     ${isBooked
                     ? "bg-gray-800 text-gray-600 cursor-not-allowed border border-gray-700"
                     : isSelected
-                      ? "bg-[#ff3366] text-white shadow-[0_0_15px_#ff3366] scale-110 z-10 border-none"
+                      ? "bg-primary text-white shadow-[0_0_15px_#ff3366] scale-110 z-10 border-none"
                       : `bg-[#1a1a2e] border ${category.color}`
                   }
                                 `}
@@ -299,13 +299,13 @@ const SeatLayout = () => {
   /* ================= BOOKING SCREEN ================= */
   if (isBooking) {
     return (
-      <div className="min-h-screen bg-[#0b0c15] text-white flex justify-center items-center p-4">
+      <div className="min-h-screen bg-[#09090B] text-white flex justify-center items-center p-4">
         <div className="bg-[#15161c] p-8 rounded-2xl w-full max-w-lg border border-gray-800 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ff3366] to-transparent"></div>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
 
           <h2 className="text-2xl font-bold mb-6 text-center">{show.movie.title}</h2>
 
-          <div className="space-y-4 bg-[#0b0c15] p-4 rounded-xl mb-6">
+          <div className="space-y-4 bg-[#09090B] p-4 rounded-xl mb-6">
             <div className="flex justify-between text-gray-400 text-sm">
               <span>Selected Seats</span>
               <span className="text-white font-mono">{selectedSeats.map(s => s.id).join(", ")}</span>
@@ -323,7 +323,7 @@ const SeatLayout = () => {
               <span className="text-white">₹{Math.round(totalAmount * 0.1)}</span>
             </div>
             <div className="h-px bg-gray-700 my-2"></div>
-            <div className="flex justify-between font-bold text-lg text-[#ff3366]">
+            <div className="flex justify-between font-bold text-lg text-primary">
               <span>Total Pay</span>
               <span>₹{totalAmount + Math.round(totalAmount * 0.1)}</span>
             </div>
@@ -340,7 +340,7 @@ const SeatLayout = () => {
             <button
               onClick={handlePayment}
               disabled={isProcessing}
-              className={`flex-1 bg-[#ff3366] py-3 rounded-xl font-bold shadow-lg shadow-red-600/30 transition transform ${isProcessing ? 'opacity-50 cursor-not-allowed scale-100' : 'hover:bg-[#ff1f4b] hover:scale-105'}`}
+              className={`flex-1 bg-primary py-3 rounded-xl font-bold shadow-lg shadow-red-600/30 transition transform ${isProcessing ? 'opacity-50 cursor-not-allowed scale-100' : 'hover:bg-primary-dull hover:scale-105'}`}
             >
               {isProcessing ? 'Processing...' : 'Pay Now'}
             </button>
@@ -352,10 +352,10 @@ const SeatLayout = () => {
 
   /* ================= MAIN SCREEN ================= */
   return (
-    <div className="min-h-screen bg-[#0b0c15] text-white font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-[#09090B] text-white font-sans overflow-x-hidden">
 
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-[#0b0c15]/80 backdrop-blur-md border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-[#09090B]/80 backdrop-blur-md border-b border-gray-800 px-3 sm:px-6 py-4 flex items-center justify-between">
         <button onClick={() => navigate(-1)} className="p-2 hover:bg-white/10 rounded-full transition">
           <ChevronLeft />
         </button>
@@ -376,7 +376,7 @@ const SeatLayout = () => {
               onClick={() => setSelectedTime(item)}
               className={`px-6 py-2 rounded-full border transition-all duration-300 flex items-center gap-2
                             ${selectedTime?.time === item.time
-                  ? "bg-[#ff3366] border-[#ff3366] text-white shadow-[0_0_15px_#ff3366]"
+                  ? "bg-primary border-primary text-white shadow-[0_0_15px_#ff3366]"
                   : "border-gray-700 text-gray-400 hover:border-gray-500 hover:text-white"
                 }`}
             >
@@ -401,7 +401,7 @@ const SeatLayout = () => {
             Available
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-[#ff3366]"></div>
+            <div className="w-4 h-4 rounded bg-primary"></div>
             Selected
           </div>
           <div className="flex items-center gap-2">
@@ -440,11 +440,11 @@ const SeatLayout = () => {
             <div className="flex grow items-center justify-between gap-4 sm:grow-0 sm:gap-8">
               <div className="sm:text-right">
                 <p className="text-gray-400 text-xs mb-1">Total Amount</p>
-                <p className="font-black text-2xl text-[#ff3366]">₹{totalAmount}</p>
+                <p className="font-black text-2xl text-primary">₹{totalAmount}</p>
               </div>
               <button
                 onClick={handleProceed}
-                className="bg-[#ff3366] hover:bg-[#ff1f4b] px-5 sm:px-8 py-3 rounded-xl font-bold sm:text-lg shadow-[0_0_20px_rgba(255,51,102,0.4)] transition-all transform hover:scale-105 active:scale-95"
+                className="bg-primary hover:bg-primary-dull px-5 sm:px-8 py-3 rounded-xl font-bold sm:text-lg shadow-[0_0_20px_rgba(255,51,102,0.4)] transition-all transform hover:scale-105 active:scale-95"
               >
                 Book Ticket
               </button>

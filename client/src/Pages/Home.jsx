@@ -76,7 +76,7 @@ const Home = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/70 to-transparent z-10"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/40 z-10"></div>
 
-          <div className="relative z-20 flex min-h-screen flex-col justify-center px-6 md:px-16 lg:px-24 pt-24 pb-20">
+          <div className="page-x relative z-20 flex min-h-screen flex-col justify-center pt-24 pb-20">
             <div ref={heroContentRef} className="max-w-2xl space-y-5">
               <div className="hero-entrance uppercase tracking-[0.2em] text-primary font-bold text-xs sm:text-sm" style={{ '--hero-delay': '80ms' }}>
                 {featuredMovie.genres?.map(g => typeof g === 'object' ? g.name : g).slice(0, 3).join(" | ")}
@@ -122,7 +122,7 @@ const Home = () => {
       )}
 
       {/* Now Showing Section */}
-      <div id="now-showing" className="scroll-mt-12 px-6 md:px-16 lg:px-24 py-16">
+      <div id="now-showing" className="page-x scroll-mt-12 py-16">
         <div ref={reveal} className="reveal-up flex items-end justify-between mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Now Showing</h2>
           <Link to="/movies" className="group text-slate-300 hover:text-primary text-sm font-medium flex items-center gap-1.5 transition-colors">

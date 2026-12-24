@@ -9,7 +9,7 @@ const Favorite = () => {
   const [favorites, setFavorites] = useState(dummyShowsData.slice(0, 3));
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white font-sans p-6 md:p-12 pt-32 md:pt-32">
+    <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16">
       <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
         <IoHeart className="text-red-500" />
         My Favorites

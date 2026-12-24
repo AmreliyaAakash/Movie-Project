@@ -3,12 +3,12 @@ import { assets } from "../assets/assets.js";
 import { reveal } from "../Lib/reveal";
 const Footer = () => {
   return (
-    <footer className="bg-[#0B0E14] pt-14 pb-8 border-t border-white/10 mt-12">
-      <div className="px-6 md:px-16 lg:px-24">
+    <footer className="bg-[#0B0E14] pt-14 pb-8 border-t border-white/10">
+      <div className="page-x">
         <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
           <div ref={reveal} className="reveal-up sm:col-span-2 lg:col-span-1 space-y-6">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-              <img src={assets.logo} alt="Angel CineWorld" className="w-48" />
+              <img src={assets.logo} alt="Angel CineWorld" className="w-48 -translate-x-[14%]" />
             </h2>
             <p className="text-slate-400 text-sm leading-relaxed">
               Lorem ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type.

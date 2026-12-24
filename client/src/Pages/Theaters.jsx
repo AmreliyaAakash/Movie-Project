@@ -5,10 +5,10 @@ import { IoLocationOutline, IoCallOutline } from "react-icons/io5";
 const Theaters = () => {
     console.log("Theaters Component Mounted");
     return (
-        <div className="min-h-screen bg-[#0b0c15] text-white font-sans pt-32 px-6 md:px-12 flex flex-col items-center">
+        <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16 flex flex-col items-center">
             <div className="max-w-7xl w-full">
                 <h1 className="text-4xl font-bold mb-8 flex items-center gap-3">
-                    <IoLocationOutline className="text-[#ff3366]" />
+                    <IoLocationOutline className="text-primary" />
                     Our Locations
                 </h1>
 
@@ -23,7 +23,7 @@ const Theaters = () => {
                         <div className="space-y-4 pt-4 border-t border-gray-700">
                             <div className="flex items-start gap-4">
                                 <div className="bg-white/10 p-2 rounded-lg">
-                                    <IoLocationOutline className="text-[#ff3366] text-xl" />
+                                    <IoLocationOutline className="text-primary text-xl" />
                                 </div>
                                 <div>
                                     <p className="font-semibold text-white">Address</p>
@@ -35,7 +35,7 @@ const Theaters = () => {
 
                             <div className="flex items-start gap-4">
                                 <div className="bg-white/10 p-2 rounded-lg">
-                                    <IoCallOutline className="text-[#ff3366] text-xl" />
+                                    <IoCallOutline className="text-primary text-xl" />
                                 </div>
                                 <div>
                                     <p className="font-semibold text-white">Contact</p>
@@ -49,7 +49,7 @@ const Theaters = () => {
                             href="https://www.google.com/maps?q=Angel+CineWorld"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block w-full text-center bg-[#ff3366] hover:bg-[#e62e5c] text-white py-3 rounded-xl font-bold transition-all mt-4"
+                            className="block w-full text-center bg-primary hover:bg-primary-dull text-white py-3 rounded-xl font-bold transition-all mt-4"
                         >
                             Get Directions
                         </a>

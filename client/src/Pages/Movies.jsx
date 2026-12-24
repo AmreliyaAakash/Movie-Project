@@ -53,11 +53,11 @@ const Movies = () => {
   if (loading) return <Preloader />;
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white font-sans p-6 md:p-12 pt-32 md:pt-32">
+    <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16">
       <div className="max-w-7xl mx-auto">
         <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Explore Movies</h1>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-red-600 bg-clip-text text-transparent">Explore Movies</h1>
             <p className="text-gray-400 mt-2">Discover new favorites across all genres</p>
           </div>
 
@@ -69,7 +69,7 @@ const Movies = () => {
               placeholder="Search movies..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#2a2a2a] border border-gray-700 rounded-full py-3 pl-12 pr-6 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all placeholder-gray-500"
+              className="w-full bg-surface border border-gray-700 rounded-full py-3 pl-12 pr-6 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder-gray-500"
             />
           </div>
         </header>
@@ -85,8 +85,8 @@ const Movies = () => {
               key={genre}
               onClick={() => setSelectedGenre(genre)}
               className={`px-6 py-2 rounded-full text-sm font-semibold transition-all ${selectedGenre === genre
-                ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/30'
-                : 'bg-[#2a2a2a] text-gray-400 hover:bg-[#333] hover:text-white'
+                ? 'bg-primary text-white shadow-lg shadow-primary/30'
+                : 'bg-surface text-gray-400 hover:bg-[#333] hover:text-white'
                 }`}
             >
               {genre}

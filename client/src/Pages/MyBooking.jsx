@@ -85,16 +85,16 @@ const MyBooking = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white font-sans p-6 md:p-12 pt-32 md:pt-32">
+    <div className="min-h-screen bg-[#09090B] text-white font-sans page-x pt-32 pb-16">
       <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
-        <IoTicketOutline className="text-orange-500" />
+        <IoTicketOutline className="text-primary" />
         My Bookings
       </h1>
 
-      <div className="space-y-6 max-w-5xl mx-auto">
+      <div className="space-y-6 max-w-7xl mx-auto">
 
         {Array.isArray(bookings) && bookings.map((booking) => (
-          <div key={booking._id} className="bg-[#222] rounded-2xl overflow-hidden border border-gray-800 flex flex-col md:flex-row hover:border-gray-600 transition-all">
+          <div key={booking._id} className="bg-surface rounded-2xl overflow-hidden border border-gray-800 flex flex-col md:flex-row hover:border-gray-600 transition-all">
             {/* Movie Image */}
             <div className="w-full md:w-48 h-48 md:h-auto relative">
               <img
@@ -114,7 +114,7 @@ const MyBooking = () => {
               <div>
                 <div className="flex justify-between items-start mb-2">
                   <h2 className="text-2xl font-bold">{booking.show?.movie?.title || "Unknown Title"}</h2>
-                  <span className="text-orange-400 font-medium">{formatCurrency(booking.amount || 0)}</span>
+                  <span className="text-primary font-medium">{formatCurrency(booking.amount || 0)}</span>
                 </div>
                 <div className="flex flex-wrap gap-4 text-gray-400 text-sm mb-4">
                   <div className="flex items-center gap-1">
@@ -161,7 +161,7 @@ const MyBooking = () => {
       {/* Cancel Modal */}
       {cancelModalOpen && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-[#222] rounded-2xl w-full max-w-md p-6 border border-gray-700">
+          <div className="bg-surface rounded-2xl w-full max-w-md p-6 border border-gray-700">
             <h3 className="text-xl font-bold mb-4">Cancel Booking</h3>
             <p className="text-gray-400 mb-6">Please choose a reason for cancelling your booking.</p>
 
@@ -171,7 +171,7 @@ const MyBooking = () => {
                   key={reason}
                   onClick={() => setCancelReason(reason)}
                   className={`w-full text-left px-4 py-3 rounded-xl border transition-all ${cancelReason === reason
-                    ? 'border-orange-500 bg-orange-500/10 text-orange-400'
+                    ? 'border-primary bg-primary/10 text-primary'
                     : 'border-gray-700 hover:border-gray-500 text-gray-300'
                     }`}
                 >

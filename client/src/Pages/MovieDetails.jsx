@@ -69,26 +69,26 @@ const MovieDetails = () => {
 
 
   if (!movie) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#1a1a1a] text-white">Loading...</div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#09090B] text-white">Loading...</div>;
   }
 
   // Format date for URL (YYYY-MM-DD)
   const bookingDate = new Date(movie.release_date).toISOString().split('T')[0];
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white font-sans pb-20">
+    <div className="min-h-screen bg-[#09090B] text-white font-sans pb-20">
       {/* Hero Section with Backdrop */}
       <div className="relative min-h-screen w-full flex items-end">
         {/* ... (Same Gradients & Image) ... */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-transparent z-10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/50 to-transparent z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/50 to-transparent z-10"></div>
         <img
           src={getImageUrl(movie.backdrop_path)}
           alt={movie.title}
           className="absolute inset-0 w-full h-full object-cover"
         />
 
-        <div className="relative w-full z-20 p-6 pt-28 md:p-16 md:pt-28 flex flex-col lg:flex-row gap-8 items-start lg:items-end">
+        <div className="page-x relative w-full z-20 pb-10 pt-28 md:pb-16 flex flex-col lg:flex-row gap-8 items-start lg:items-end">
 
           <img
             src={getImageUrl(movie.poster_path)}
@@ -98,7 +98,7 @@ const MovieDetails = () => {
 
           <div className="flex-1 space-y-4">
             {/* ... (Existing Title/Genres Logic) ... */}
-            <div className="flex items-center gap-3 text-orange-400 font-semibold uppercase tracking-wider text-sm">
+            <div className="flex items-center gap-3 text-primary font-semibold uppercase tracking-wider text-sm">
               {movie.genres.map(g => g.name).join(' • ')}
             </div>
             <h1 className="text-4xl md:text-6xl font-bold leading-tight">{movie.title}</h1>
@@ -123,13 +123,13 @@ const MovieDetails = () => {
               {isReleased ? (
                 <Link
                   to={`/movies/${id}/${bookingDate}`}
-                  className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-orange-600/20"
+                  className="bg-primary hover:bg-primary-dull text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-xl shadow-primary/20"
                 >
                   Book Tickets
                 </Link>
               ) : (
-                <div className="flex items-center gap-4 bg-black/60 backdrop-blur-md px-6 py-3 rounded-xl border border-orange-500/30">
-                  <span className="text-orange-400 font-bold text-sm tracking-widest uppercase">Releasing In</span>
+                <div className="flex items-center gap-4 bg-black/60 backdrop-blur-md px-6 py-3 rounded-xl border border-primary/30">
+                  <span className="text-primary font-bold text-sm tracking-widest uppercase">Releasing In</span>
                   <div className="flex gap-3 text-2xl font-mono font-bold">
                     <div>{timeLeft?.days || 0}d</div>:
                     <div>{timeLeft?.hours || 0}h</div>:
@@ -149,12 +149,12 @@ const MovieDetails = () => {
       </div>
 
       {/* Content Section */}
-      <div className="max-w-7xl mx-auto px-8 mt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="page-x mt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
         {/* Main Content */}
         <div className="md:col-span-2 space-y-12">
           <section>
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-              <span className="w-1 h-8 bg-orange-500 rounded-full"></span>
+              <span className="w-1 h-8 bg-primary rounded-full"></span>
               Storyline
             </h2>
             <p className="text-gray-300 text-lg leading-relaxed">{movie.overview}</p>
@@ -162,20 +162,20 @@ const MovieDetails = () => {
 
           <section>
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-              <span className="w-1 h-8 bg-orange-500 rounded-full"></span>
+              <span className="w-1 h-8 bg-primary rounded-full"></span>
               Cast
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
               {movie.casts.slice(0, 8).map((cast, index) => (
                 <div key={index} className="text-center group">
-                  <div className="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-transparent group-hover:border-orange-500 transition-all">
+                  <div className="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-transparent group-hover:border-primary transition-all">
                     <img
                       src={getImageUrl(cast.profile_path)}
                       alt={cast.name}
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
                     />
                   </div>
-                  <h3 className="font-semibold text-white group-hover:text-orange-400 transition-colors">{cast.name}</h3>
+                  <h3 className="font-semibold text-white group-hover:text-primary transition-colors">{cast.name}</h3>
                 </div>
               ))}
             </div>
@@ -184,8 +184,8 @@ const MovieDetails = () => {
 
         {/* Sidebar */}
         <div className="space-y-8">
-          <div className="bg-[#222] p-6 rounded-2xl border border-gray-800">
-            <h3 className="text-xl font-bold mb-4 text-orange-400">Movie Info</h3>
+          <div className="bg-surface p-6 rounded-2xl border border-gray-800">
+            <h3 className="text-xl font-bold mb-4 text-primary">Movie Info</h3>
             <div className="space-y-4">
               <div>
                 <p className="text-gray-500 text-sm">Original Language</p>
