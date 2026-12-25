@@ -1,10 +1,14 @@
 
+import './Lib/mockApi.js' // no backend needed
+import axios from 'axios'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import {BrowserRouter} from "react-router-dom";
  import { ClerkProvider } from '@clerk/react'
 
+
+ axios.defaults.adapter = 'fetch' // so axios calls reach the mock too
 
  const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 

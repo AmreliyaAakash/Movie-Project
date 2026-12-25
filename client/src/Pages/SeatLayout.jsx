@@ -281,6 +281,8 @@ const SeatLayout = () => {
           contact: user.primaryPhoneNumber?.phoneNumber
         }
       }
+      // the in-browser mock has no payment gateway, so the booking is confirmed directly
+      if (order.mock) return options.handler({ razorpay_payment_id: `demo_${Date.now()}` })
       new window.Razorpay(options).open()
     } catch (err) {
       setIsProcessing(false);

@@ -58,7 +58,7 @@ export const formatTime = (timeString) => {
         return path.replace('http://localhost:5000', baseUrl);
     }
 
-    if (path.startsWith('http')) return path;
+    if (path.startsWith('http') || path.startsWith('data:')) return path;
     const baseUrl = import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '');
     return `${baseUrl}${path.startsWith('/') ? '' : '/'}${path}`;
 };
