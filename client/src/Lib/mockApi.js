@@ -129,14 +129,16 @@ async function handle(request, path, query) {
 }
 
 const realFetch = window.fetch.bind(window);
-const apiRoot = new URL(`${import.meta.env.VITE_API_BASE_URL || ''}/api/`, window.location.origin).href;
+// With VITE_API_BASE_URL unset (e.g. on Vercel) pages request "undefined/api/...", relative to the current page.
+const apiOrigin = new URL(import.meta.env.VITE_API_BASE_URL || '/', window.location.origin).origin;
 
 window.fetch = async (input, init) => {
     const request = new Request(input, init);
-    if (!request.url.startsWith(apiRoot)) return realFetch(input, init);
     const url = new URL(request.url);
+    const start = url.pathname.indexOf('/api/');
+    if (start < 0 || ![apiOrigin, window.location.origin].includes(url.origin)) return realFetch(input, init);
     try {
-        return await handle(request, request.url.slice(apiRoot.length).split('?')[0], url.searchParams);
+        return await handle(request, url.pathname.slice(start + 5), url.searchParams);
     } catch (error) {
         console.error(error); // e.g. localStorage full after large image uploads
         return reply({ message: error.message, details: error.message }, 500);
